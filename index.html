@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전주 숙소 투표</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#2b2622;--sub:#786e64;--line:#e2dbd0;--g:#2e7d5b;--b:#8a4b2a;--r:#b83e30}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1815;--card:#26221e;--ink:#f1ebe3;--sub:#a99e92;--line:#3a342e;--g:#5fbf94;--b:#d99a72;--r:#ef8273}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 14px 60px}a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+h1{font-size:26px;margin:6px 0 2px}.lead{color:var(--sub);margin:0 0 14px}
+.seg{display:flex;gap:6px;margin:10px 0 6px}.seg button{flex:1;padding:10px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vote{display:block;text-align:center;background:var(--g);color:#fff;font-weight:800;padding:14px;border-radius:12px;text-decoration:none;margin:12px 0}
+.note{font-size:13px;color:var(--sub);margin:4px 0 18px}
+</style>
+<h1>전주 숙소 투표</h1>
+<p class="lead">2/3(수)~2/4(목) 1박 · 사진은 옆으로 넘겨 보고, 괜찮은 곳을 여러 개 골라 주세요</p>
+<style>
+.res{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}.res h3{margin:0 0 8px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:14px;margin:6px 0}.bar{grid-column:1/3;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.who{grid-column:1/3;color:var(--sub);font-size:12.5px}
+.pick{width:100%;margin-top:12px;padding:13px;border-radius:12px;border:2px solid var(--g);background:transparent;color:var(--g);font:inherit;font-weight:800}
+.pick[aria-pressed=true]{background:var(--g);color:#fff}
+.dock{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;max-width:720px;margin:0 auto}
+.dock input{flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
+.dock button{padding:12px 14px;border:0;border-radius:10px;background:var(--g);color:#fff;font:inherit;font-weight:800;white-space:nowrap}.dock button:disabled{opacity:.5}
+#msg{font-size:13px;text-align:center;margin:0;padding:4px 14px;color:var(--sub)}
+</style>
+<div class="res"><h3>현재 투표 결과 <span id="cnt"></span></h3><div id="res">불러오는 중…</div></div>
+<div class="seg" id="seg" aria-label="인원 선택">
+<button data-n="8" aria-pressed="true">8명</button><button data-n="9" aria-pressed="false">9명</button><button data-n="10" aria-pressed="false">10명</button>
+</div>
+<p class="note">1인 금액 = 총액 ÷ 인원(100원 단위 반올림). 빨간 금액은 숙소 규정의 인원 추가요금을 더한 예상치입니다.</p>
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;overflow:hidden}
+.ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;min-width:0}.ph img{flex:0 0 86%;width:86%;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:start;display:block}
+.bd{padding:14px 16px 16px}.tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:99px;padding:2px 10px;margin-right:4px}
+h2{font-size:20px;margin:8px 0 2px}.spec{color:var(--sub);font-size:14px;margin:0}.rate{font-weight:700;font-size:14px;margin:2px 0 10px}
+.pr{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}.pr b{font-size:24px}.pr span{color:var(--sub);font-size:13px}
+.ex{color:var(--r);font-weight:700;font-size:14px;margin:2px 0 0;text-align:right}
+ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}li{margin:2px 0}.h{font-weight:800;font-size:14px;margin:10px 0 0}
+.lk{display:flex;gap:8px;margin-top:12px}.lk a{flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 0;text-decoration:none;font-weight:700;font-size:14px}
+footer{font-size:12px;color:var(--sub);margin-top:8px}
+</style>
+<div id="list"></div>
+<footer>사진·평점·규정: 아고다 / NOL(야놀자) 숙소 페이지(2026-12-24 확인). 가격은 2/3~2/4 조회가이며 예약 시점에 달라질 수 있습니다.</footer>
+</main>
+<p id="msg" role="status"></p>
+<form class="dock" id="dock"><input id="nm" maxlength="12" placeholder="이름" autocomplete="off" aria-label="이름"><button id="go" type="submit">투표 제출</button></form>
+<script>
+const A='https://www.agoda.com/ko-kr/',Y='https://nol.yanolja.com/stay/domestic/';
+const D=[
+{n:1,g:0,name:'한옥마을 하늘기와',t:182751,u:A+'jeonju-hanok-village-sky-tile/hotel/jeonju-si-kr.html',s:'침실 3 · 욕실 3 · 한옥마을 440m',r:'아고다 8.3 (후기 40)',p:['후보 중 최저가','잔디 마당 + 옥상 테라스','욕실 3개 · 조식 표기'],c:['평점·후기 수가 낮은 편','한옥마을 중심에서 440m','체크아웃 10:30']},
+{n:2,g:0,name:'전주 천년의아침',t:214678,u:A+'jeonju-cheonnyeoneui-achim-hanok-pension/hotel/jeonju-si-kr.html',s:'침실 3 · 욕실 2 · 한옥마을 80m',r:'아고다 8.7 (후기 902)',p:['후기 902건으로 가장 검증됨','무료 조식 평이 좋음','한옥마을 번화가 · 셔틀 정류장 앞'],c:['욕실 2개라 아침에 붐빌 수 있음','9~10명 가능 여부 확인 필요']},
+{n:3,g:0,name:'한옥숙박 아그배 (2층 독채)',t:240000,u:Y+'10067258',s:'2층 독채 · 최대 10인 · 메인거리',r:'야놀자 4.6 (후기 21)',e:[2,10000,10],p:['경기전 북문 옆 메인거리','2층 전체 단독 사용','셀프 조식 제공'],c:['기준 2인 · 인원 추가 1인 1만원','취사 불가 · 전용 주차 없음','후기에 화장실 냄새·소음 언급']},
+{n:4,g:0,name:'홍시 한옥 펜션 (안채 특실)',t:253000,u:Y+'10062528',s:'쓰리룸 · 기준 6인/최대 10인',r:'야놀자 4.4 (후기 17)',e:[6,15000,10],p:['정원 있는 전통 한옥, 방 3개','조식 후기 좋음','짐 보관 무료'],c:['객실 내 음식물 섭취 금지','밤 10시 이후 소음 주의','6인 초과 시 1인 15,000원']},
+{n:5,g:1,name:'독채 덕수궁',t:256522,u:A+'dokchae-deoksugung-palace-in-jeonju-hanok-village/hotel/jeonju-si-kr.html',s:'독채 · 침실 2 · 욕실 4 · 86㎡',r:'아고다 9.4 (후기 267)',p:['청결 10.0 · 가성비 9.8','욕실 4개','마당 있는 독채 · 무료 주차장'],c:['침실 2개 표기 → 잠자리 배치 확인','9~10명 가능 여부 확인 필요']},
+{n:6,g:1,star:1,name:'건축의 선율 독채펜션',t:281322,u:A+'jeonju-architecture-s-melody-private-pension/hotel/jeonju-si-kr.html',s:'독채 · 침실 4 · 욕실 3 · 한옥마을 80m',r:'아고다 9.5 (후기 172)',p:['후보 중 평점 최고','침실 4 · 욕실 3','빔프로젝터·보드게임 후기'],c:['저렴한 쪽보다 1인 약 1만원 비쌈','4침실 옵션인지 확인','9~10명 가능 여부 확인 필요']},
+{n:7,g:1,name:'어린왕자 게스트하우스 (전체 대관)',t:350000,u:Y+'1015967',s:'방 4 · 각방 화장실 · 자쿠지',r:'야놀자 5.0 (후기 34)',e:[2,25000,9],p:['대형 자쿠지','방마다 화장실, 깔끔한 실내','배달 음식 가능'],c:['최대 9인 (10명 불가)','기준 2인 · 1인 추가 25,000원','"외국인 전용" 문구 → 문의 필수']},
+{n:8,g:1,name:'달달잠 독채펜션',t:350000,u:Y+'10062878',s:'2층 독채 · 온돌룸 5 · 화장실 5',r:'야놀자 5.0 (후기 2)',e:[8,15000,13],p:['기준 8인/최대 13인','방 5 · 화장실 5 · 넓은 테라스','무료 조식 · 집 앞 주차'],c:['후기 2건뿐','취사 불가','주거지라 소음 주의']},
+{n:9,g:1,name:'독채 앤하우스 (집 전체)',t:380000,u:Y+'10066210',s:'방 5 · 각방 욕실 · 기준 8인/최대 13인',r:'야놀자 5.0 (후기 5)',p:['방 5개 모두 개별 욕실','거실 넓다는 후기','최대 13인'],c:['후보 중 최고가','한옥이 아닌 벽돌 양옥','추가요금 금액은 문의 필요']}];
+let N=8;const SB='https://syyieskrceiegldhwvxv.supabase.co/rest/v1/jeonju_votes',KEY='sb_publishable_LxMNl-kPabWy2PTVXW9fcw_KeF1iDQu',H={apikey:KEY,Authorization:'Bearer '+KEY};
+let picks=new Set(),votes=[];try{const v=JSON.parse(localStorage.getItem('jv')||'{}');(v.p||[]).forEach(x=>picks.add(x));window._nm=v.n||''}catch(e){}
+const won=v=>(Math.round(v/100)*100).toLocaleString('ko-KR')+'원';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function render(){const L=document.getElementById('list');L.textContent='';
+for(const d of D){const c=el('section','card');const ph=el('div','ph');
+for(let i=1;i<=4;i++){const im=el('img');im.src='p'+d.n+'_'+i+'.webp';im.alt=d.name+' 사진 '+i;im.loading='lazy';ph.append(im)}
+const b=el('div','bd');const tg=el('span','tag',d.g?'프라이빗한 쪽':'저렴한 쪽');tg.style.background=d.g?'var(--b)':'var(--g)';b.append(tg);
+if(d.star){const s=el('span','tag','★ 추천');s.style.background='#c9921c';b.append(s)}
+b.append(el('h2',0,d.n+'. '+d.name),el('p','spec',d.s));const r=el('p','rate',d.r);r.style.color=d.g?'var(--b)':'var(--g)';b.append(r);
+const pr=el('div','pr');pr.append(el('span',0,'총 '+d.t.toLocaleString('ko-KR')+'원 · '+N+'명일 때 1인'),el('b',0,won(d.t/N)));b.append(pr);
+if(d.e){const [base,fee,mx]=d.e;b.append(el('p','ex',N>mx?'최대 '+mx+'인 → '+N+'명 예약 불가':'추가요금 반영 시 '+won((d.t+Math.max(0,N-base)*fee)/N)))}
+b.append(el('p','h','좋은 점'));let u=el('ul');d.p.forEach(x=>u.append(el('li',0,x)));b.append(u);
+b.append(el('p','h','체크할 점'));u=el('ul');d.c.forEach(x=>u.append(el('li',0,x)));b.append(u);
+const lk=el('div','lk');const a=el('a',0,'예약·후기 페이지 열기');a.href=d.u;a.target='_blank';a.rel='noopener';lk.append(a);b.append(lk);
+const pk=el('button','pick',picks.has(d.n)?'✓ 골랐어요 (다시 누르면 취소)':'이 숙소 고르기');pk.type='button';pk.setAttribute('aria-pressed',picks.has(d.n));pk.onclick=()=>{picks.has(d.n)?picks.delete(d.n):picks.add(d.n);render();upd()};b.append(pk);
+c.append(ph,b);L.append(c)}}
+document.getElementById('seg').addEventListener('click',e=>{const n=e.target.dataset.n;if(!n)return;N=+n;
+document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n));render()});
+const $=i=>document.getElementById(i);
+function upd(){$('go').textContent='투표 제출 ('+picks.size+'곳)'}
+function results(){const R=$('res');R.textContent='';$('cnt').textContent='· '+votes.length+'명 참여';
+if(!votes.length){R.textContent='아직 투표가 없어요. 첫 번째로 투표해 보세요.';return}
+const rows=D.map(d=>({d,w:votes.filter(v=>(v.picks||[]).includes(d.n)).map(v=>v.name)})).sort((a,b)=>b.w.length-a.w.length||a.d.n-b.d.n);
+const mx=Math.max(1,rows[0].w.length);
+for(const {d,w} of rows){const r=el('div','row');r.append(el('span',0,d.n+'. '+d.name),el('b',0,w.length+'표'));const bar=el('div','bar');const i=el('i');i.style.width=(w.length/mx*100)+'%';bar.append(i);r.append(bar);if(w.length)r.append(el('div','who',w.join(', ')));R.append(r)}}
+async function load(){try{const r=await fetch(SB+'?select=name,picks&order=updated_at.asc',{headers:H});if(!r.ok)throw 0;votes=await r.json();results()}catch(e){$('res').textContent='결과를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'}}
+$('dock').addEventListener('submit',async e=>{e.preventDefault();const n=$('nm').value.trim();
+if(!n){$('msg').textContent='이름을 적어 주세요.';$('nm').focus();return}
+if(!picks.size){$('msg').textContent='숙소를 한 곳 이상 골라 주세요.';return}
+$('go').disabled=true;$('msg').textContent='저장 중…';
+try{const r=await fetch(SB+'?on_conflict=name',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({name:n,picks:[...picks].sort((a,b)=>a-b),updated_at:new Date().toISOString()})});
+if(!r.ok)throw 0;try{localStorage.setItem('jv',JSON.stringify({n,p:[...picks]}))}catch(e){}
+$('msg').textContent='저장했어요! 같은 이름으로 다시 제출하면 수정됩니다.';await load();window.scrollTo({top:0,behavior:'smooth'})}
+catch(e){$('msg').textContent='저장에 실패했어요. 다시 시도해 주세요.'}$('go').disabled=false});
+$('nm').value=window._nm||'';render();upd();load();setInterval(load,20000);
+</script>
+</body>
+</html>
