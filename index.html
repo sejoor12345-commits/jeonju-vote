@@ -79,7 +79,7 @@ const b=el('div','bd');const tg=el('span','tag',d.g?'프라이빗한 쪽':'저�
 if(d.star){const s=el('span','tag','★ 추천');s.style.background='#c9921c';b.append(s)}
 b.append(el('h2',0,d.n+'. '+d.name),el('p','spec',d.s));const r=el('p','rate',d.r);r.style.color=d.g?'var(--b)':'var(--g)';b.append(r);
 const pr=el('div','pr');pr.append(el('span',0,'총 '+d.t.toLocaleString('ko-KR')+'원 · '+N+'명일 때 1인'),el('b',0,won(d.t/N)));b.append(pr);
-if(d.e){const [base,fee,mx]=d.e;b.append(el('p','ex',N>mx?'최대 '+mx+'인 → '+N+'명 예약 불가':'추가요금 반영 시 '+won((d.t+Math.max(0,N-base)*fee)/N)))}
+if(d.e&&(N>d.e[0]||N>d.e[2])){const [base,fee,mx]=d.e;b.append(el('p','ex',N>mx?'최대 '+mx+'인 → '+N+'명 예약 불가':'추가요금 반영 시 '+won((d.t+Math.max(0,N-base)*fee)/N)))}
 b.append(el('p','h','좋은 점'));let u=el('ul');d.p.forEach(x=>u.append(el('li',0,x)));b.append(u);
 b.append(el('p','h','체크할 점'));u=el('ul');d.c.forEach(x=>u.append(el('li',0,x)));b.append(u);
 const lk=el('div','lk');const a=el('a',0,'예약·후기 페이지 열기');a.href=d.u;a.target='_blank';a.rel='noopener';lk.append(a);b.append(lk);
